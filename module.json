@@ -2,7 +2,7 @@
   "id": "averis-horizontal-scenes",
   "title": "Averis Horizontal Scenes",
   "description": "Horizontal scene folders for Monk's Scene Navigation on Foundry VTT 14. Preserves the original folder hierarchy and controls.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "authors": [
     {
       "name": "Daikaze"
@@ -14,10 +14,10 @@
     "maximum": "14"
   },
   "esmodules": [
-    "scripts/main-1.1.0.mjs"
+    "scripts/main-1.1.1.mjs"
   ],
   "styles": [
-    "styles/horizontal-1.1.0.css"
+    "styles/horizontal-1.1.1.css"
   ],
   "relationships": {
     "requires": [
@@ -44,5 +44,5 @@
   },
   "url": "https://github.com/Daikaze/scena-navigation",
   "manifest": "https://raw.githubusercontent.com/Daikaze/scena-navigation/main/module.json",
-  "download": "https://raw.githubusercontent.com/Daikaze/scena-navigation/main/dist/averis-horizontal-scenes-1.1.0.zip"
+  "download": "https://raw.githubusercontent.com/Daikaze/scena-navigation/main/dist/averis-horizontal-scenes-1.1.1.zip"
 }

@@ -1,0 +1,150 @@
+/* Compact two-tier navigation. Keep Monk's original nodes, click handlers and folder tree. */
+body.averis-horizontal-scenes #scene-navigation.monks-navigation {
+  --avhs-button-height:34px;
+  --avhs-font-size:13px;
+  box-sizing:border-box;
+  flex-direction:row !important;
+  flex-wrap:wrap !important;
+  align-items:flex-start !important;
+  align-content:flex-start;
+  gap:4px;
+  width:var(--averis-navigation-width,calc(100vw - 120px));
+  max-width:var(--averis-navigation-width,calc(100vw - 120px));
+  overflow:visible !important;
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation.avhs-anchor{position:relative;}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation > :is(#scene-navigation-viewed,#scene-navigation-active) {
+  flex:0 1 auto;
+  flex-flow:row wrap !important;
+  gap:4px;
+  width:auto;
+  max-width:100%;
+  height:auto;
+  min-height:0;
+  overflow:visible !important;
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation > .inactive-container.folders {
+  position:static !important;
+  flex:1 1 0;
+  min-width:0;
+  max-width:100%;
+  width:auto;
+  height:auto;
+  overflow:visible !important;
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation .inactive-container.folders > #scene-navigation-inactive {
+  position:static !important;
+  flex-flow:row wrap !important;
+  align-items:flex-start;
+  align-content:flex-start;
+  justify-content:flex-start;
+  box-sizing:border-box;
+  gap:4px;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  height:auto;
+  padding:0;
+  margin:0;
+  overflow:visible !important;
+  background:transparent;
+  border:0;
+  pointer-events:auto;
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation :is(#scene-navigation-viewed,#scene-navigation-active,#scene-navigation-inactive) li:is(.scene,.folder) {
+  box-sizing:border-box;
+  flex:0 0 auto !important;
+  width:var(--averis-scene-width,125px) !important;
+  max-width:100%;
+  min-width:0;
+  height:var(--avhs-button-height) !important;
+  min-height:var(--avhs-button-height);
+  max-height:var(--avhs-button-height);
+  align-self:flex-start;
+  font-size:var(--avhs-font-size,13px) !important;
+  line-height:normal;
+  white-space:nowrap;
+  pointer-events:auto;
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation :is(#scene-navigation-viewed,#scene-navigation-active,#scene-navigation-inactive) li.scene {
+  padding:0 16px 0 8px;
+  display:flex;
+  align-items:center;
+  overflow:visible;
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder {
+  position:static !important;
+  padding:0 !important;
+  display:block;
+  overflow:visible !important;
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder::before,
+body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder.expanded::after {
+  display:none;
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder > .folder-name {
+  display:block;
+  position:relative;
+  box-sizing:border-box;
+  height:100%;
+  max-width:100%;
+  padding:0 16px 0 22px;
+  line-height:calc(var(--avhs-button-height,34px) - 2px);
+  font-size:inherit;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder > .folder-name::before{
+  content:"\f07b";
+  font-family:var(--font-awesome);
+  position:absolute;
+  left:7px;
+  opacity:.8;
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder.expanded > .folder-name::before{
+  content:"\f07c";
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder.expanded > .folder-name::after{
+  content:"\f0d7";
+  font-family:var(--font-awesome);
+  position:absolute;
+  right:5px;
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder > menu {
+  position:absolute !important;
+  left:var(--avhs-left,0px) !important;
+  top:var(--avhs-top,calc(var(--avhs-button-height,34px) + 4px)) !important;
+  box-sizing:border-box;
+  width:max-content !important;
+  min-width:0;
+  max-width:var(--avhs-row-width,700px) !important;
+  max-height:var(--avhs-row-height,60vh);
+  height:auto;
+  margin:0 !important;
+  padding:0 !important;
+  border:0;
+  border-radius:0;
+  background:transparent !important;
+  gap:4px;
+  flex-direction:column;
+  align-items:flex-start;
+  align-content:flex-start;
+  overflow:auto;
+  z-index:31;
+  visibility:hidden;
+  pointer-events:auto;
+}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder:not(.expanded) > menu{display:none !important;}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder.expanded > menu{display:flex !important;}
+body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder.expanded > menu.avhs-placed{visibility:visible;}
+body.averis-horizontal-scenes.averis-horizontal-scenes-inner #scene-navigation.monks-navigation #scene-navigation-inactive li.folder.expanded > menu{
+  flex-flow:row wrap !important;
+}
+/* Positioned descendant rows extend below their parent menu without clipping. */
+body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder.expanded > menu:has(> li.folder.expanded){
+  overflow:visible;
+}
+
+/* Explicitly size scene labels, including themes that set their own text size. */
+body.averis-horizontal-scenes #scene-navigation.monks-navigation :is(#scene-navigation-viewed,#scene-navigation-active,#scene-navigation-inactive) li.scene > .scene-name{font-size:var(--avhs-font-size,13px) !important;line-height:normal;min-width:0;}

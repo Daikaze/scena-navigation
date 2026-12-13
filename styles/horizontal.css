@@ -1,6 +1,7 @@
 /* Compact two-tier navigation. Keep Monk's original nodes, click handlers and folder tree. */
 body.averis-horizontal-scenes #scene-navigation.monks-navigation {
-  --avhs-button-height:26px;
+  --avhs-button-height:34px;
+  --avhs-font-size:13px;
   box-sizing:border-box;
   flex-direction:row !important;
   flex-wrap:wrap !important;
@@ -60,13 +61,15 @@ body.averis-horizontal-scenes #scene-navigation.monks-navigation :is(#scene-navi
   min-height:var(--avhs-button-height);
   max-height:var(--avhs-button-height);
   align-self:flex-start;
-  font-size:11px;
-  line-height:16px;
+  font-size:var(--avhs-font-size,13px) !important;
+  line-height:normal;
   white-space:nowrap;
   pointer-events:auto;
 }
 body.averis-horizontal-scenes #scene-navigation.monks-navigation :is(#scene-navigation-viewed,#scene-navigation-active,#scene-navigation-inactive) li.scene {
-  padding:4px 16px 4px 8px;
+  padding:0 16px 0 8px;
+  display:flex;
+  align-items:center;
   overflow:visible;
 }
 body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder {
@@ -85,7 +88,9 @@ body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigati
   box-sizing:border-box;
   height:100%;
   max-width:100%;
-  padding:4px 14px 4px 22px;
+  padding:0 16px 0 22px;
+  line-height:calc(var(--avhs-button-height,34px) - 2px);
+  font-size:inherit;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
@@ -109,7 +114,7 @@ body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigati
 body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder > menu {
   position:absolute !important;
   left:var(--avhs-left,0px) !important;
-  top:var(--avhs-top,30px) !important;
+  top:var(--avhs-top,calc(var(--avhs-button-height,34px) + 4px)) !important;
   box-sizing:border-box;
   width:max-content !important;
   min-width:0;
@@ -140,3 +145,6 @@ body.averis-horizontal-scenes.averis-horizontal-scenes-inner #scene-navigation.m
 body.averis-horizontal-scenes #scene-navigation.monks-navigation #scene-navigation-inactive li.folder.expanded > menu:has(> li.folder.expanded){
   overflow:visible;
 }
+
+/* Explicitly size scene labels, including themes that set their own text size. */
+body.averis-horizontal-scenes #scene-navigation.monks-navigation :is(#scene-navigation-viewed,#scene-navigation-active,#scene-navigation-inactive) li.scene > .scene-name{font-size:var(--avhs-font-size,13px) !important;line-height:normal;min-width:0;}

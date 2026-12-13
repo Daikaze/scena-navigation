@@ -17,3 +17,6 @@ Validation: Monk 14.02 templates/styles inspected; syntax and layout helper test
 
 ## 1.1.0 — Compact horizontal tabs
 Viewed/active scenes and root folders share a compact horizontal row. An expanded folder never grows to contain its children; the original nested menu is positioned on a separate row below the top-level buttons. Subfolders add additional aligned rows. Preserves native Monk interactions and hierarchy; observes folder expand/collapse, resize and renders. Default width is 125px (client setting can override). Original theme colors are retained; runtime test with Foundry remains necessary.
+
+## 1.1.1 — Adjustable size
+Client settings: Scene / Folder Width (90–350 px), Scene / Folder Height (26–64 px, default 34), Scene / Folder Text Size (10–20 px, default 13). Existing width preferences are preserved. Larger text automatically raises the minimum effective button height. All rows recalculate on settings changes; existing horizontal hierarchy and Monk interactions are unchanged. Live Foundry testing remains necessary.
