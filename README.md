@@ -14,3 +14,6 @@ In Averis Horizontal Scenes settings, enable Horizontal Scene Folders. Optional:
 This add-on modifies layout only. It does not change hierarchy, scene data, navigation permissions, or Monk's original files. Client settings can restore the original layout.
 
 Validation: Monk 14.02 templates/styles inspected; syntax and layout helper tests. Actual Foundry runtime testing is still required.
+
+## 1.1.0 — Compact horizontal tabs
+Viewed/active scenes and root folders share a compact horizontal row. An expanded folder never grows to contain its children; the original nested menu is positioned on a separate row below the top-level buttons. Subfolders add additional aligned rows. Preserves native Monk interactions and hierarchy; observes folder expand/collapse, resize and renders. Default width is 125px (client setting can override). Original theme colors are retained; runtime test with Foundry remains necessary.
